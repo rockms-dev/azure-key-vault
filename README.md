@@ -10,7 +10,7 @@ with an interface similar to `env()` and `config()`.
 
 Require this package with composer:
 ```
-composer require insites-consulting/azure-key-vault
+composer require rock-ms/azure-key-vault
 ```
 
 The package should be discovered by Laravel on installation.
@@ -30,7 +30,7 @@ configuration is used:
 
 This package publishes its configuration to `vault.php`. This can be done with:
 ```
-php artisan vendor:publish --provider='InsitesConsulting\AzureKeyVault\ServiceProvider'
+php artisan vendor:publish --provider='rock-ms\AzureKeyVault\ServiceProvider'
 ```
 
 The configuration entries are as follows:
@@ -55,7 +55,7 @@ $other_secret = Vault::secret('otherkey', 'default-value');
 ```
 
 If there is an error, an
-`InsitesConsulting\AzureKeyVault\AzureKeyVaultException` will be thrown. Its
+`rock-ms\AzureKeyVault\AzureKeyVaultException` will be thrown. Its
 message will be set to the body of the error response from Azure, and its
 code will be set to the HTTP status of that response.
 
@@ -71,7 +71,7 @@ Vault::setSecret('apikey', 'longsecretvalue');
 ```
 
 This method is void, but will throw an 
-`InsitesConsulting\AzureKeyVault\AzureKeyVaultException` on error, in the same 
+`rock-ms\AzureKeyVault\AzureKeyVaultException` on error, in the same 
 manner as `Vault::secret()`.
 
 In order to work with multiple vaults, use `Vault::setVault()` to change the
